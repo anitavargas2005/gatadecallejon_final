@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Y2TB7DMGT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-6Y2TB7DMGT');
+</script>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Zen Loop|Quicksand">
+    <script src="https://kit.fontawesome.com/32d9bc0870.js" crossorigin="anonymous"></script>
+
+</head>
+
+<script>
+    window.addEventListener('load', () => {
+    
+        history.replaceState("", document.title, window.location.pathname);
+    
+        mostrarSeccion();
+    });
+    
+    function mostrarSeccion() {
+    
+        const secciones = document.querySelectorAll('.seccion');
+    
+        secciones.forEach(seccion => {
+            seccion.style.display = 'none';
+        });
+    
+        const hash = window.location.hash;
+    
+        if(hash){
+    
+            const activa = document.querySelector(hash);
+    
+            if(activa){
+                activa.style.display = 'block';
+            }
+    
+        } else {
+    
+            document.getElementById('Inicio').style.display = 'block';
+        }
+    }
+    
+    window.addEventListener('hashchange', mostrarSeccion);
+
+
+window.addEventListener('load', () => {
+
+    /* LIMPIAR HASH */
+
+    history.replaceState(
+        "",
+        document.title,
+        window.location.pathname
+    );
+
+    /* MOSTRAR SECCION */
+
+    mostrarSeccion();
+
+    /* LIGHTBOX */
+
+    iniciarLightbox();
+});
+
+/* CAMBIAR SECCIONES */
+
+function mostrarSeccion() {
+
+    const secciones =
+    document.querySelectorAll('.seccion');
+
+    secciones.forEach(seccion => {
+
+        seccion.style.display = 'none';
+    });
+
+    const hash = window.location.hash;
+
+    if(hash){
+
+        const activa =
+        document.querySelector(hash);
+
+        if(activa){
+
+            activa.style.display = 'block';
+        }
+
+    } else {
+
+        document.getElementById('Inicio')
+        .style.display = 'block';
+    }
+}
+
+/* CAMBIO HASH */
+
+window.addEventListener(
+    'hashchange',
+    mostrarSeccion
+);
+
+/* LIGHTBOX */
+
+function iniciarLightbox(){
+
+    const imagenes =
+    document.querySelectorAll('.item img');
+
+    const lightbox =
+    document.getElementById('lightbox');
+
+    const imagenGrande =
+    document.getElementById('imagen_grande');
+
+    const cerrar =
+    document.getElementById('cerrar');
+
+    /* ABRIR */
+
+    imagenes.forEach(imagen => {
+
+        imagen.addEventListener('click', () => {
+
+            lightbox.style.display = 'flex';
+
+            imagenGrande.src = imagen.src;
+        });
+    });
+
+    /* CERRAR BOTON */
+
+    cerrar.addEventListener('click', () => {
+
+        lightbox.style.display = 'none';
+    });
+
+    /* CERRAR FONDO */
+
+    lightbox.addEventListener('click', (e) => {
+
+        if(e.target === lightbox){
+
+            lightbox.style.display = 'none';
+        }
+    });
+}
+
+
+
+
+    </script>
+<body>
+    
+<header>
+    <div id="menu">
+        <img src="logo_callejon.png" alt="">
+        <a href="#Inicio" class="nav_button">Inicio</a>
+        <a href="#Portafolio" class="nav_button">Portafolio</a>
+        <a href="#Metodos" class="nav_button">Metodos</a>
+        <a href="#Procesos" class="nav_button">Proceso</a>
+        <a href="#Testimonios" class="nav_button">Testimonios</a>
+        <a href="#Contacto" class="nav_button">Contacto</a>
+    </div>
+</header>
+
+<section id="Inicio" class="seccion">
+
+<div class="inicio_seccion">
+        <div class="inicio_text">
+
+            <h1>Gata de Callejón</h1>
+
+            <img src="logo (1).png" alt="" id="logo_inicio">
+
+        </div>
+        <div class="hero-image">
+            <img src="fondocallejon copy.png" id="fondocallejon">
+        </div>
+    </div>
+
+    
+
+    <div id="mision_vision">
+        
+        <div class="titulos_h1"><h1>Misión y Visión</h1></div> 
+        <div id="container_misionvision">
+        <img src="flappergrace.jpg" alt="">
+  
+              <p>
+                  Soy una artista que busca trabajo y experiencia en la industria de la animación, 
+                  mi objetivo principal es desarrollar mis habilidades e insertar mi estilo personal 
+                  donde me sea posible. En el futuro a largo plazo, espero expandir mi portafolio y 
+                  llenarlo de trabajos creados a través de diferentes industrías y compañias, 
+                  espero en el futuro tener las habilidades requeridas para dirigir mis propios proyectos.
+              </p>
+          </div>
+        </div>
+
+</section>
+    
+
+    <div id="Portafolio" class="seccion">
+        <div class="titulos_h1"><h1>Portafolio</h1></div> 
+        
+        <div class="galeria_portafolio">
+
+            <div class="item small">
+                <img src="underdogkidf.png" alt="">
+            </div>
+                
+            <div class="item small">
+                <img src="underdogposter(2).png" alt="">
+            </div>
+
+            <div class="item tall">
+                <img src="flappergrace.png" alt="">
+            </div>
+
+            <div class="item small">
+                <img src="underdogpromocountdown copy.png" alt="">
+            </div>
+
+            <div class="item wide">
+                <img src="robynhavingasmoke.png" alt="">
+            </div>
+           
+            
+         </div>
+    </div>
+
+    <div id="lightbox">
+
+        <span id="cerrar">&times;</span>
+
+        <img id="imagen_grande" alt="Imagen ampliada">
+    
+    </div>
+
+         <div id="Metodos" class="seccion">
+            <div class="titulos_h1"><h1>Métodos</h1></div>
+           <div class="centrar">
+            <div class="_lista">
+                <img src="paypal.png" class="columna">
+                    <li><span>Ana Victoria Vargas Gamboa</span></li>
+                </div>
+
+            <div class="_lista">    
+                <img src="bbva.png" class="columna">
+                    <li><span>012 180 01521035966 4</h2></span>
+            </div>
+        </div>
+        
+    </div>
+    <div id="Procesos" class="seccion">
+        <div class="titulos_h1"><h1>Procesos</h1></div>
+
+    <div class="centrar">
+            <ul>
+                <div class="_lista">
+                   <div class="columna"><li>Contacto</li></div>
+                    <span>Haz contacto en anavictoriavargasgamboa@gmail.com para pedir una comisión, 
+                    se necesita describir lo que se espera del producto final
+                    </span>
+                </div>
+                <div class="_lista">
+                <div class="columna"><li>Boceto</li></div>
+                    <span>Una vez en contacto, se hace un boceto basado en la descripción que me entrego el
+                        cliente
+                    </span>
+                </div>
+                <div class="_lista">
+                <div class="columna"><li>Contacto</li></div>
+                    <span>
+                        Cuando se realice el boceto, se contactara al cliente para que lo apruebe, si no
+                        es aprobado, se necesitara una descripción de que puede mejorar es el
+                        caso, pasare a la siguiente etapa
+                    </span>
+                </div>
+                <div class="_lista">
+                <div class="columna"><li>Lineart y Coloreo</li></div>
+                    <span>Una vez que el boceto este aprovado, el dibujo se delineara y 
+                        se va a colorear
+                    </span>
+                </div>
+                <div class="_lista">
+                <div class="columna"><li>Contacto</li></div>
+                    <span>Cuando se termine de refinar el dibujo, se contactara al cliente
+                        para que apruebe el producto final.
+                    </span>
+                    </div>
+                </div>
+            </div>
+        </ul>
+    </div>
+    <div id="Testimonios" class="seccion">
+        <div class="titulos_h1"><h1>Testimonios</h1></div>
+        <div class="contenedor_testimonios">
+            
+            <div class="card">
+                <img src="profile.webp" alt="" class="test_img">
+                   <div class="test_texto">
+                    <span>"Excelente trabajo"</span>
+                    <span>-Usuario de internet</span>
+                   </div> 
+            </div>
+
+            <div class="card">
+                <img src="profile.webp" alt="">
+                  <div class="test_texto">
+                    <span>"Muy bello"</span>
+                    <span>-Cliente</span>
+                  </div>  
+            </div>
+
+            <div class="card">
+                <img src="profile.webp" alt="">
+                <div class="test_texto">
+                    <span>"Buena para adaptarse a las correcciones"</span>
+                    <span>-Cliente</span>
+                </div>
+            </div>
+        
+            
+        </div>
+    </div>
+    <div id="Contacto" class="seccion">
+        <div class="titulos_h1"><h1>Contacto</h1></div>
+        <div class="centrar">
+            <h2>Correo electrónico</h2>
+            <h3>anavictoriavargasgamboa@gmail.com</h3>
+                <a href="https://www.instagram.com/gata_de_callejon/">
+                    <i class="fa-brands fa-instagram"></i> Instagram
+                </a> 
+                <a href="https://www.tiktok.com/">
+                    <i class="fa-brands fa-tiktok"></i> TikTok
+                </a>
+            </div>
+    </div>
+    
+    
+    <div id="redes_sociales" class="footer">
+        <h2>Redes Sociales</h2>
+        <ul id="redes_sociales_lista">
+           <a href="https://www.instagram.com/gata_de_callejon/"><li><i class="fa-brands fa-instagram"></i> Instagram</li></a> 
+           <a href="https://www.tiktok.com/"><li><i class="fa-brands fa-tiktok"></i> TikTok</li></a>
+        </ul>
+    </div>
+
+</body>
+</html>
+
+
+
